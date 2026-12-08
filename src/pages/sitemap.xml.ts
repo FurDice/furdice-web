@@ -2,7 +2,8 @@ import { GAMES } from '../data/games';
 import { LANGS, DEFAULT_LANG, SITE, localePath } from '../data/site';
 
 // 언어별 URL을 모두 넣고, 각 URL에 hreflang 대체 주소를 단다.
-const PATHS = ['/', '/games/', ...GAMES.map((g) => `/games/${g.slug}/`), '/privacy/'];
+// 게임이 없을 때의 목록 페이지는 볼 것이 없어 싣지 않는다.
+const PATHS = ['/', ...(GAMES.length > 0 ? ['/games/'] : []), '/privacy/'];
 
 const abs = (path: string) => new URL(path, SITE.url).href;
 

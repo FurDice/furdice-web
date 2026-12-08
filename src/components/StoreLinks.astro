@@ -1,0 +1,17 @@
+---
+import type { Game } from '../data/games';
+import type { Lang } from '../data/site';
+import { t } from '../data/ui';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+---
+
+<p class="store-links">
+  {game.stores.android && <a class="btn" href={game.stores.android} rel="noopener">{t(lang, 'store.android')}</a>}
+  {game.stores.ios && <a class="btn" href={game.stores.ios} rel="noopener">{t(lang, 'store.ios')}</a>}
+</p>

@@ -9,6 +9,8 @@
     "check:links": "node scripts/check-dist.mjs"
   },
   "dependencies": {
+    "@fontsource/do-hyeon": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "astro": "7.4.2"
   }
 }

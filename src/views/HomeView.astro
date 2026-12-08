@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import GameCard from '../components/GameCard.astro';
-import { GAMES } from '../data/games';
+import StoreLinks from '../components/StoreLinks.astro';
+import homeCats from '../assets/home_cats.png';
+import { FEATURED_GAME, SHOW_GAMES_PAGE } from '../data/games';
 import { SITE, localePath, type Lang } from '../data/site';
 import { t } from '../data/ui';
 
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const game = FEATURED_GAME;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,46 +21,34 @@ const jsonLd = {
   url: SITE.url,
   logo: `${SITE.url}/icon.png`,
   email: SITE.email,
-  sameAs: [SITE.playDeveloperUrl],
 };
 ---
 
 <Base lang={lang} path="/" title={t(lang, 'home.title')} description={t(lang, 'home.description')} jsonLd={jsonLd}>
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">{t(lang, 'home.eyebrow')}</span>
-      <h1>{t(lang, 'home.headline')}</h1>
-      <p class="lead">{t(lang, 'home.lead')}</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href={localePath(lang, '/games/')}>{t(lang, 'home.cta.games')}</a>
-        <a class="btn" href={`mailto:${SITE.email}`}>{t(lang, 'home.cta.contact')}</a>
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1>{t(lang, 'home.headline1')}<br />{t(lang, 'home.headline2')}</h1>
+        {!game && <p class="pill">{t(lang, 'home.comingSoon')}</p>}
+      </div>
+      <div class="hero-circle">
+        <!-- 원본(660px)보다 크게 그리지 않는다 -->
+        <Image src={homeCats} alt={t(lang, 'home.heroAlt')} widths={[360, 660]} sizes="(max-width: 600px) 64vw, 360px" loading="eager" />
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>{t(lang, 'home.games.title')}</h2>
-        <a href={localePath(lang, '/games/')}>{t(lang, 'nav.games')} →</a>
+  {game && (
+    <section class="feature">
+      <div class="wrap feature-inner">
+        <Image src={game.icon} alt="" width={160} height={160} />
+        <div>
+          <h2>{game.name[lang]}</h2>
+          <p>{game.tagline[lang]}</p>
+          <StoreLinks game={game} lang={lang} />
+          {SHOW_GAMES_PAGE && <p><a href={localePath(lang, '/games/')}>{t(lang, 'home.allGames')} →</a></p>}
+        </div>
       </div>
-      <ul class="game-grid">
-        {GAMES.map((game) => <GameCard game={game} lang={lang} />)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <h2>{t(lang, 'home.about.title')}</h2>
-        <p class="prose-narrow">{t(lang, 'home.about.body')}</p>
-      </div>
-      <div id="contact">
-        <h2>{t(lang, 'home.contact.title')}</h2>
-        <p class="prose-narrow">{t(lang, 'home.contact.body')}</p>
-        <p><a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Base>

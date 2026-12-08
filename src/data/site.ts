@@ -12,12 +12,8 @@ export const SITE = {
   url: 'https://furdice.com',
   name: 'FurDice',
   email: 'furdicegames@gmail.com',
-  // 개인정보 보호책임자 (기존 방침 표기 유지)
-  // 영문·일문 표기가 정해지면 언어별로 나눌 것 (progress.md 참고)
-  privacyOfficer: '배종엽',
-  playDeveloperUrl: 'https://play.google.com/store/apps/dev?id=6644044804204622439',
-  // 개인정보처리방침 시행일. 실제 게시하는 날 이 값만 바꾼다.
-  policyEffectiveDate: '2026-10-22',
+  // 개인정보 처리방침 시행일. 방침을 고쳐 게시하는 날 이 값만 바꾼다.
+  policyEffectiveDate: '2026-12-08',
 };
 
 /** 언어별 경로 접두사. 영어가 기본(루트). */
@@ -38,12 +34,4 @@ export function formatDate(iso: string, lang: Lang): string {
   if (lang === 'ko') return `${y}년 ${m}월 ${d}일`;
   if (lang === 'ja') return `${y}年${m}月${d}日`;
   return `${MONTHS_EN[m - 1]} ${d}, ${y}`;
-}
-
-/** 'YYYY-MM' → 언어별 연월 */
-export function formatMonth(ym: string, lang: Lang): string {
-  const [y, m] = ym.split('-').map(Number);
-  if (lang === 'ko') return `${y}년 ${m}월`;
-  if (lang === 'ja') return `${y}年${m}月`;
-  return `${MONTHS_EN[m - 1]} ${y}`;
 }

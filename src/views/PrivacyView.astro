@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PolicyEn from '../policy/PolicyEn.astro';
 import PolicyKo from '../policy/PolicyKo.astro';
 import PolicyJa from '../policy/PolicyJa.astro';
-import { HEADINGS, SECTION_IDS } from '../policy/sections';
+import { SECTION_TITLES } from '../policy/sections';
 import { SITE, formatDate, type Lang } from '../data/site';
 import { t } from '../data/ui';
 
@@ -13,7 +13,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const Body = { en: PolicyEn, ko: PolicyKo, ja: PolicyJa }[lang];
-const H = HEADINGS[lang];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -31,13 +30,13 @@ const jsonLd = {
       <nav class="toc" aria-label={t(lang, 'privacy.toc')}>
         <p><strong>{t(lang, 'privacy.toc')}</strong></p>
         <ol>
-          {SECTION_IDS.map((id) => <li><a href={`#${id}`}>{H[id]}</a></li>)}
+          {SECTION_TITLES[lang].map((title, i) => <li><a href={`#sec-${i + 1}`}>{title}</a></li>)}
         </ol>
       </nav>
       <article class="doc-body">
-        <h1>{t(lang, 'privacy.title')}</h1>
+        <h1>FurDice {t(lang, 'privacy.title')}</h1>
         <p class="doc-meta">
-          FurDice · {t(lang, 'privacy.effective')}: <time datetime={SITE.policyEffectiveDate}>{formatDate(SITE.policyEffectiveDate, lang)}</time>
+          {t(lang, 'privacy.effective')}: <time datetime={SITE.policyEffectiveDate}>{formatDate(SITE.policyEffectiveDate, lang)}</time>
         </p>
         <Body />
       </article>

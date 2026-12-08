@@ -14,16 +14,16 @@ FurDice 홈페이지. [Astro](https://astro.build)로 만든 완전 정적 사�
 
 ## 구조
 
-- `src/data/games.ts` — 게임 목록. 게임 추가는 여기에 항목 하나와 `src/assets/games/`에 이미지 하나.
-- `src/data/site.ts` — 회사 정보, 언어, **개인정보처리방침 시행일**(`policyEffectiveDate`).
+- `src/data/games.ts` — 게임 목록. 게임 추가는 여기에 항목 하나와 `src/assets/games/`에 아이콘 하나. 홈에 크게 보일 게임 하나에 `featured: true`. 게임이 2개 이상이면 "게임" 메뉴와 목록 페이지 링크가 나타난다.
+- `src/data/site.ts` — 문의 주소, 언어, **개인정보 처리방침 시행일**(`policyEffectiveDate`).
 - `src/data/ui.ts` — 화면 문구 (en / ko / ja).
-- `src/policy/` — 개인정보처리방침. 영어(`PolicyEn.astro`)가 원본, 한국어·일본어는 같은 내용으로 맞춘다.
-  - `dataTypes.ts` — Play Console 데이터 보안 신고와 1:1로 맞춘 수집 항목 표.
+- `src/policy/` — 개인정보 처리방침. 영어(`PolicyEn.astro`)가 원본, 한국어·일본어는 같은 내용으로 맞춘다. 섹션 제목은 `sections.ts`.
 - `public/` — 그대로 복사되는 파일: `app-ads.txt`, `CNAME`, `robots.txt`, 예전 주소(`privacy.html`, `games.html`) 안내 페이지.
 - `stubs/furdice.github.io/` — 예전 `furdice.github.io` 저장소에 넣을 안내 페이지와 `app-ads.txt`.
+- 글꼴(Do Hyeon, M PLUS Rounded 1c)은 `@fontsource` 꾸러미로 사이트에 직접 담는다. 바깥 글꼴 서버를 부르지 않는다.
 
 ## URL
 
 대표 주소는 `https://furdice.com` (www 없음). 영어는 루트, 한국어 `/ko/`, 일본어 `/ja/`.
 
-- `/`, `/games/`, `/games/<slug>/`, `/privacy/`
+- `/`, `/games/`, `/privacy/`

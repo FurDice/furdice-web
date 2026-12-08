@@ -10,6 +10,11 @@ const REQUIRED = {
   CNAME: 'furdice.com',
   'robots.txt': 'Sitemap: https://furdice.com/sitemap.xml',
   'sitemap.xml': '<urlset',
+  // 스토어와 광고 설정에 넣은 주소라 없어지면 안 된다.
+  'privacy/index.html': 'FurDice Privacy Policy',
+  'ko/privacy/index.html': 'FurDice 개인정보 처리방침',
+  'ja/privacy/index.html': 'FurDice プライバシーポリシー',
+  'privacy.html': 'url=/privacy/',
 };
 for (const [file, mustContain] of Object.entries(REQUIRED)) {
   const p = join(DIST, file);
@@ -27,7 +32,7 @@ function walk(dir) {
 const htmlFiles = walk(DIST).filter((f) => f.endsWith('.html'));
 const BAD_PATTERNS = [
   [/\{\{[^}]*\}\}/, 'Vue 템플릿 문법 {{ }}'],
-  [/20XX|\[기타\]/, '템플릿 자리표시'],
+  [/20XX|\[기타\]|\[DATE\]/, '템플릿 자리표시'],
   [/www\.furdice\.com/, 'www 주소 (대표 주소는 furdice.com)'],
   [/\?page=|\?lang=/, '쿼리 파라미터 URL'],
 ];
