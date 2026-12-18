@@ -13,7 +13,7 @@ export const SITE = {
   name: 'FurDice',
   email: 'furdicegames@gmail.com',
   // 개인정보 처리방침 시행일. 방침을 고쳐 게시하는 날 이 값만 바꾼다.
-  policyEffectiveDate: '2026-12-08',
+  policyEffectiveDate: '2026-12-18',
 };
 
 /** 언어별 경로 접두사. 영어가 기본(루트). */
