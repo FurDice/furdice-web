@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Lang } from './site';
+import cozyCatCafeIcon from '../assets/games/cozy_cat_cafe.png';
 
 export interface Game {
   slug: string;
@@ -15,7 +16,23 @@ export interface Game {
 }
 
 // 게임을 더할 때: 여기에 항목 하나, src/assets/games/에 아이콘 하나.
-export const GAMES: Game[] = [];
+export const GAMES: Game[] = [
+  {
+    slug: 'cozy-cat-cafe',
+    name: { en: 'Cozy Cat Café', ko: '포근한 고양이 카페', ja: 'ほっこりねこカフェ' },
+    tagline: {
+      en: 'Merge and collect 50 cats',
+      ko: '50종을 모으는 방치형 합치기 게임',
+      ja: 'ねこを重ねて全50種類を集める放置ゲーム',
+    },
+    icon: cozyCatCafeIcon,
+    stores: {
+      android: 'https://play.google.com/store/apps/details?id=com.furdice.catmerge',
+      ios: 'https://apps.apple.com/app/id6845522458',
+    },
+    featured: true,
+  },
+];
 
 export const FEATURED_GAME: Game | undefined = GAMES.find((g) => g.featured) ?? GAMES[0];
 
