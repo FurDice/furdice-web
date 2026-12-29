@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import StoreLinks from './StoreLinks.astro';
 import type { Game } from '../data/games';
-import type { Lang } from '../data/site';
+import { localePath, type Lang } from '../data/site';
 
 interface Props {
   game: Game;
@@ -13,7 +13,9 @@ const { game, lang } = Astro.props;
 ---
 
 <li class="game-card">
-  <Image src={game.icon} alt="" width={144} height={144} loading="lazy" />
-  <h2>{game.name[lang]}</h2>
+  <a href={localePath(lang, `/games/${game.slug}/`)}>
+    <Image src={game.icon} alt="" width={144} height={144} loading="lazy" />
+    <h2>{game.name[lang]}</h2>
+  </a>
   <StoreLinks game={game} lang={lang} />
 </li>

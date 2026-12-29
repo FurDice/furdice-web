@@ -15,6 +15,8 @@ const REQUIRED = {
   'ko/privacy/index.html': 'FurDice 개인정보 처리방침',
   'ja/privacy/index.html': 'FurDice プライバシーポリシー',
   'privacy.html': 'url=/privacy/',
+  // 명함 QR에 인쇄한 주소라 없어지면 안 된다.
+  'ko/games/cozy-cat-cafe/index.html': '포근한 고양이 카페',
 };
 for (const [file, mustContain] of Object.entries(REQUIRED)) {
   const p = join(DIST, file);

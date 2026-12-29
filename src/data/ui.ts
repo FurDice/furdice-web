@@ -18,6 +18,7 @@ const ui = {
 
     'games.title': 'Games',
     'games.description': 'All games by FurDice.',
+    'game.shots': 'Screenshots',
     'store.android': 'Google Play',
     'store.ios': 'App Store',
 
@@ -46,6 +47,7 @@ const ui = {
 
     'games.title': '게임',
     'games.description': 'FurDice의 모든 게임.',
+    'game.shots': '게임 화면',
     'store.android': 'Google Play',
     'store.ios': 'App Store',
 
@@ -74,6 +76,7 @@ const ui = {
 
     'games.title': 'ゲーム',
     'games.description': 'FurDiceのすべてのゲーム。',
+    'game.shots': 'ゲーム画面',
     'store.android': 'Google Play',
     'store.ios': 'App Store',
 

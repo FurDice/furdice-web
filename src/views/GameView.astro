@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StoreLinks from '../components/StoreLinks.astro';
+import type { Game } from '../data/games';
+import type { Lang } from '../data/site';
+import { t } from '../data/ui';
+
+interface Props {
+  game: Game;
+  lang: Lang;
+}
+
+const { game, lang } = Astro.props;
+---
+
+<Base lang={lang} path={`/games/${game.slug}/`} title={`${game.name[lang]} — FurDice`} description={game.tagline[lang]}>
+  <article class="wrap game-page">
+    <header class="game-head">
+      <Image src={game.icon} alt="" width={144} height={144} loading="eager" />
+      <div>
+        <h1>{game.name[lang]}</h1>
+        <p>{game.tagline[lang]}</p>
+        <StoreLinks game={game} lang={lang} />
+      </div>
+    </header>
+    <ul class="shots" tabindex="0" aria-label={t(lang, 'game.shots')}>
+      {game.shots[lang].map((shot, i) => (
+        <li><Image src={shot} alt={`${t(lang, 'game.shots')} ${i + 1}`} widths={[390, 780]} sizes="250px" loading={i < 2 ? 'eager' : 'lazy'} /></li>
+      ))}
+    </ul>
+    <section class="game-features">
+      {game.features[lang].map((f) => (
+        <div>
+          <h2>{f.title}</h2>
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </section>
+  </article>
+</Base>

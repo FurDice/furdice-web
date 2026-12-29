@@ -312,6 +312,101 @@ html[lang='ja'] .hero h1 {
   font-size: 1.15rem;
 }
 
+.game-card > a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.game-card > a:hover h2 {
+  text-decoration: underline;
+}
+
+/* 게임 페이지 */
+.game-page {
+  padding-top: clamp(20px, 4vw, 48px);
+  padding-bottom: 56px;
+}
+.game-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+}
+.game-head img {
+  border-radius: 22%;
+}
+.game-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.game-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+}
+.game-head p {
+  margin: 0;
+}
+@media (max-width: 699px) {
+  .game-head > div {
+    align-items: center;
+    text-align: center;
+  }
+  .game-head .store-links {
+    justify-content: center;
+  }
+  html[lang='ja'] .game-head h1 {
+    font-size: 1.8rem;
+  }
+}
+.shots {
+  display: flex;
+  gap: 14px;
+  margin: 32px 0;
+  padding: 0 0 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  list-style: none;
+}
+.shots li {
+  flex: 0 0 min(250px, 62vw);
+  scroll-snap-align: start;
+}
+.shots img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.game-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.game-features > div {
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.game-features h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.game-features p {
+  margin: 0;
+}
+@media (min-width: 1100px) {
+  .shots {
+    justify-content: center;
+  }
+  .shots li {
+    flex: 0 1 250px;
+  }
+}
+
 html[lang='ja'] .doc-body h1 {
   font-size: clamp(1.9rem, 5vw, 3rem);
 }
