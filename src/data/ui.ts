@@ -19,8 +19,8 @@ const ui = {
     'games.title': 'Games',
     'games.description': 'All games by FurDice.',
     'game.shots': 'Screenshots',
-    'store.android': 'Google Play',
-    'store.ios': 'App Store',
+    'store.android': 'Get it on Google Play',
+    'store.ios': 'Download on the App Store',
 
     'privacy.title': 'Privacy Policy',
     'privacy.description': 'How FurDice games handle your information.',
@@ -48,8 +48,8 @@ const ui = {
     'games.title': '게임',
     'games.description': 'FurDice의 모든 게임.',
     'game.shots': '게임 화면',
-    'store.android': 'Google Play',
-    'store.ios': 'App Store',
+    'store.android': 'Google Play에서 다운로드',
+    'store.ios': 'App Store에서 다운로드',
 
     'privacy.title': '개인정보 처리방침',
     'privacy.description': 'FurDice 게임이 정보를 어떻게 다루는지 안내합니다.',
@@ -77,8 +77,8 @@ const ui = {
     'games.title': 'ゲーム',
     'games.description': 'FurDiceのすべてのゲーム。',
     'game.shots': 'ゲーム画面',
-    'store.android': 'Google Play',
-    'store.ios': 'App Store',
+    'store.android': 'Google Playで手に入れよう',
+    'store.ios': 'App Storeからダウンロード',
 
     'privacy.title': 'プライバシーポリシー',
     'privacy.description': 'FurDiceのゲームにおける情報の取り扱いについて。',

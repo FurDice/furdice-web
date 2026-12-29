@@ -11,7 +11,8 @@ interface Props {
 const { game, lang } = Astro.props;
 ---
 
+<!-- 배지는 Apple·Google 공식 파일(public/badges/). App Store 배지는 두 배지의 크기가 같게 검은 바탕만 좌우로 넓혔다. Apple 규칙대로 App Store를 앞에 둔다 -->
 <p class="store-links">
-  {game.stores.android && <a class="btn" href={game.stores.android} rel="noopener">{t(lang, 'store.android')}</a>}
-  {game.stores.ios && <a class="btn" href={game.stores.ios} rel="noopener">{t(lang, 'store.ios')}</a>}
+  {game.stores.ios && <a class="badge" href={game.stores.ios} rel="noopener"><img src={`/badges/badge_app_store_${lang}.svg`} alt={t(lang, 'store.ios')} /></a>}
+  {game.stores.android && <a class="badge badge-google" href={game.stores.android} rel="noopener"><img src={`/badges/badge_google_play_${lang}.png`} alt={t(lang, 'store.android')} /></a>}
 </p>

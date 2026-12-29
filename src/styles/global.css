@@ -154,7 +154,7 @@ html[lang='ja'] body {
   background: var(--accent);
 }
 
-/* Pill, button */
+/* Pill, store badges */
 .pill {
   display: inline-block;
   margin: 0;
@@ -165,26 +165,36 @@ html[lang='ja'] body {
   font-size: 1rem;
   line-height: 1.3;
 }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  line-height: 1.2;
-}
-.btn:hover {
-  background: #4a2c17;
-}
 .store-links {
+  --badge: 44px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
+}
+.badge {
+  display: block;
+  height: var(--badge);
+}
+.store-links .badge img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  border-radius: 0;
+}
+/* Google 파일(646x250)에는 투명 여백이 들어 있고 언어마다 다르다. 보이는 높이를 App Store 배지와 맞춘다 */
+.badge-google {
+  --side: 0;
+  --seen: 192;
+  width: calc(var(--badge) * (646 - 2 * var(--side)) / var(--seen));
+}
+html[lang='en'] .badge-google {
+  --side: 41;
+  --seen: 168;
+}
+.store-links .badge-google img {
+  height: calc(var(--badge) * 250 / var(--seen));
+  margin: calc(var(--badge) * (var(--seen) - 250) / 2 / var(--seen)) calc(var(--badge) * var(--side) / var(--seen) * -1);
 }
 
 /* Hero */
@@ -295,7 +305,7 @@ html[lang='ja'] .hero h1 {
 }
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 36px 24px;
   padding: 0;
   margin: 24px 0 0;
