@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StoreLinks from '../components/StoreLinks.astro';
 import homeCats from '../assets/home_cats.png';
-import { FEATURED_GAME, SHOW_GAMES_PAGE } from '../data/games';
+import { FEATURED_GAME } from '../data/games';
 import { SITE, localePath, type Lang } from '../data/site';
 import { t } from '../data/ui';
 
@@ -13,6 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const game = FEATURED_GAME;
+const gamePath = game && localePath(lang, `/games/${game.slug}/`);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -41,12 +42,15 @@ const jsonLd = {
   {game && (
     <section class="feature">
       <div class="wrap feature-inner">
-        <Image src={game.icon} alt="" width={160} height={160} />
+        <a href={gamePath} tabindex="-1" aria-hidden="true"><Image src={game.icon} alt="" width={160} height={160} /></a>
         <div>
-          <h2>{game.name[lang]}</h2>
+          <h2><a href={gamePath}>{game.name[lang]}</a></h2>
           <p>{game.tagline[lang]}</p>
           <StoreLinks game={game} lang={lang} />
-          {SHOW_GAMES_PAGE && <p><a href={localePath(lang, '/games/')}>{t(lang, 'home.allGames')} →</a></p>}
+          <p class="feature-links">
+            <a href={gamePath}>{t(lang, 'home.aboutGame')} →</a>
+            <a href={localePath(lang, '/games/')}>{t(lang, 'home.allGames')} →</a>
+          </p>
         </div>
       </div>
     </section>

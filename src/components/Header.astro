@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import icon from '../assets/icon.png';
-import { SHOW_GAMES_PAGE } from '../data/games';
 import { LANGS, LANG_LABEL, SITE, localePath, type Lang } from '../data/site';
 import { t } from '../data/ui';
 
@@ -19,11 +18,9 @@ const { lang, path } = Astro.props;
       <Image src={icon} alt="" width={40} height={40} class="brand-mark" />
       <span>FurDice</span>
     </a>
-    {SHOW_GAMES_PAGE && (
-      <nav class="main-nav" aria-label="Main">
-        <a href={localePath(lang, '/games/')} aria-current={path.startsWith('/games/') ? 'page' : undefined}>{t(lang, 'nav.games')}</a>
-      </nav>
-    )}
+    <nav class="main-nav" aria-label="Main">
+      <a href={localePath(lang, '/games/')} aria-current={path === '/games/' ? 'page' : path.startsWith('/games/') ? 'true' : undefined}>{t(lang, 'nav.games')}</a>
+    </nav>
     <nav class="lang-nav" aria-label={t(lang, 'lang.label')}>
       {LANGS.map((l) => (
         <a href={localePath(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>

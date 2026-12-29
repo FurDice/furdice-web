@@ -14,6 +14,7 @@ const ui = {
     'home.headline2': 'cute games.',
     'home.comingSoon': 'Cat game coming soon',
     'home.heroAlt': 'Cats tumbling out of a box',
+    'home.aboutGame': 'About this game',
     'home.allGames': 'All games',
 
     'games.title': 'Games',
@@ -43,6 +44,7 @@ const ui = {
     'home.headline2': '만듭니다.',
     'home.comingSoon': '고양이 게임 준비 중',
     'home.heroAlt': '상자에서 쏟아져 나오는 고양이들',
+    'home.aboutGame': '게임 소개 보기',
     'home.allGames': '게임 전체 보기',
 
     'games.title': '게임',
@@ -72,6 +74,7 @@ const ui = {
     'home.headline2': '作っています。',
     'home.comingSoon': 'ねこゲーム準備中',
     'home.heroAlt': '箱からあふれ出すねこたち',
+    'home.aboutGame': 'ゲーム紹介を見る',
     'home.allGames': 'すべてのゲーム',
 
     'games.title': 'ゲーム',

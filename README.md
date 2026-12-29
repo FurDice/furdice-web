@@ -14,7 +14,7 @@ FurDice 홈페이지. [Astro](https://astro.build)로 만든 완전 정적 사�
 
 ## 구조
 
-- `src/data/games.ts` — 게임 목록. 게임 추가는 여기에 항목 하나와 `src/assets/games/`에 아이콘 하나. 홈에 크게 보일 게임 하나에 `featured: true`. 게임이 2개 이상이면 "게임" 메뉴와 목록 페이지 링크가 나타난다.
+- `src/data/games.ts` — 게임 목록. 게임 추가는 여기에 항목 하나와 `src/assets/games/`에 아이콘 하나. 홈에 크게 보일 게임 하나에 `featured: true`. 화면 사진은 `src/assets/games/<slug>/`에 언어별로 둔다. "게임" 메뉴와 목록, 게임 페이지(`/games/<slug>/`)는 게임 수와 상관없이 항상 있다.
 - `src/data/site.ts` — 문의 주소, 언어, **개인정보 처리방침 시행일**(`policyEffectiveDate`).
 - `src/data/ui.ts` — 화면 문구 (en / ko / ja).
 - `src/policy/` — 개인정보 처리방침. 영어(`PolicyEn.astro`)가 원본, 한국어·일본어는 같은 내용으로 맞춘다. 섹션 제목은 `sections.ts`.
@@ -26,4 +26,4 @@ FurDice 홈페이지. [Astro](https://astro.build)로 만든 완전 정적 사�
 
 대표 주소는 `https://furdice.com` (www 없음). 영어는 루트, 한국어 `/ko/`, 일본어 `/ja/`.
 
-- `/`, `/games/`, `/privacy/`
+- `/`, `/games/`, `/games/<slug>/`, `/privacy/`

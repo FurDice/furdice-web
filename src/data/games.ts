@@ -74,6 +74,3 @@ export const GAMES: Game[] = [
 ];
 
 export const FEATURED_GAME: Game | undefined = GAMES.find((g) => g.featured) ?? GAMES[0];
-
-/** 게임이 하나뿐이면 홈의 대표 게임 자리로 충분하므로 메뉴와 목록 페이지 링크를 숨긴다. */
-export const SHOW_GAMES_PAGE: boolean = GAMES.length >= 2;

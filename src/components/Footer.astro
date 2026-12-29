@@ -1,5 +1,4 @@
 ---
-import { SHOW_GAMES_PAGE } from '../data/games';
 import { SITE, localePath, type Lang } from '../data/site';
 import { t } from '../data/ui';
 
@@ -14,7 +13,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    {SHOW_GAMES_PAGE && <a href={localePath(lang, '/games/')}>{t(lang, 'nav.games')}</a>}
+    <a href={localePath(lang, '/games/')}>{t(lang, 'nav.games')}</a>
     <a href={localePath(lang, '/privacy/')}>{t(lang, 'nav.privacy')}</a>
     <span class="footer-copy">© {year} FurDice</span>
   </div>
